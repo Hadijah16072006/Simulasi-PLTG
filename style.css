@@ -1,0 +1,1804 @@
+/* ======================================
+        SCADA PLTG 4.0 FINAL
+        STYLE.CSS
+====================================== */
+
+
+/* ===============================
+        RESET GLOBAL
+=============================== */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+/* ===============================
+        BODY
+=============================== */
+
+body{
+
+    font-family:
+    "Segoe UI", Arial, sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #03111d,
+        #05203a,
+        #03111d
+    );
+
+    color: white;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+}
+
+
+
+/* ===============================
+        CONTAINER
+=============================== */
+
+.container{
+
+    width: 100%;
+
+    padding: 15px 25px 25px;
+
+}
+
+
+
+/* ===============================
+        HEADER SCADA
+=============================== */
+
+.header{
+
+    height: 75px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #010b16,
+        #08385d
+    );
+
+    border-bottom:
+    2px solid #00ffff;
+
+
+    display: flex;
+
+    justify-content:
+    space-between;
+
+    align-items: center;
+
+    padding:
+    0 30px;
+
+
+    box-shadow:
+    0 0 25px #000;
+
+}
+
+
+
+/* Judul */
+
+.logo h1{
+
+    font-size: 28px;
+
+    letter-spacing: 2px;
+
+    color: white;
+
+}
+
+
+.logo p{
+
+    font-size: 13px;
+
+    color: #b6dfff;
+
+    margin-top: 3px;
+
+}
+
+
+
+/* Jam */
+
+#clock{
+
+    color: #00ff88;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 0 10px #00ff88,
+        0 0 25px #00ff88;
+
+}
+
+
+
+/* ===============================
+        SENSOR PANEL
+=============================== */
+
+.sensor-panel{
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(5,1fr);
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+/* Card Sensor */
+
+.sensor-card{
+
+
+    background:
+    linear-gradient(
+        180deg,
+        #041726,
+        #072840
+    );
+
+
+    border:
+    1px solid rgba(0,255,255,.4);
+
+
+    border-radius: 18px;
+
+
+    padding: 15px;
+
+
+    text-align: center;
+
+
+    box-shadow:
+        0 0 15px rgba(0,0,0,.7);
+
+
+    transition: .3s;
+
+}
+
+
+
+/* Efek hover */
+
+.sensor-card:hover{
+
+    transform:
+    translateY(-4px);
+
+
+    box-shadow:
+        0 0 20px #00ffff;
+
+}
+
+
+
+/* Judul Sensor */
+
+.sensor-card h4{
+
+    color:
+    #cce8ff;
+
+
+    font-size: 13px;
+
+
+    margin-bottom:
+    10px;
+
+}
+
+
+
+/* Nilai Sensor */
+
+.sensor-card h2{
+
+    color:
+    #00ff88;
+
+
+    font-size:
+    25px;
+
+
+    text-shadow:
+        0 0 12px #00ff88;
+
+}
+
+
+
+/* ===============================
+        SCROLL BAR
+=============================== */
+
+
+::-webkit-scrollbar{
+
+    width: 10px;
+
+}
+
+
+::-webkit-scrollbar-track{
+
+    background:
+    #00131f;
+
+}
+
+
+::-webkit-scrollbar-thumb{
+
+    background:
+    #00bfff;
+
+    border-radius:
+    20px;
+
+}
+
+
+
+/* ===============================
+        RESPONSIVE AWAL
+=============================== */
+
+
+@media(max-width:900px){
+
+
+.sensor-panel{
+
+
+grid-template-columns:
+repeat(3,1fr);
+
+
+}
+
+
+}
+
+
+
+@media(max-width:650px){
+
+
+.header{
+
+
+flex-direction:
+column;
+
+
+height:
+auto;
+
+
+padding:
+15px;
+
+
+gap:
+10px;
+
+
+}
+
+
+.sensor-panel{
+
+
+grid-template-columns:
+repeat(2,1fr);
+
+
+}
+
+
+}
+
+
+
+@media(max-width:450px){
+
+
+.sensor-panel{
+
+
+grid-template-columns:
+1fr;
+
+
+}
+
+
+}
+/* =====================================
+        AREA VISUAL PLTG
+===================================== */
+
+.visual-panel{
+
+    background:
+    linear-gradient(
+        180deg,
+        #041726,
+        #08263d
+    );
+
+    border:
+    1px solid #00ffff;
+
+    border-radius:
+    20px;
+
+    padding:
+    15px;
+
+    margin: 0 auto 15px;
+    max-width: 1600px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:2%;
+
+    box-shadow:
+    0 0 20px rgba(0,255,255,.3);
+
+}
+
+
+
+/* =====================================
+        GAMBAR PLTG
+===================================== */
+
+
+.pltg-scene {
+
+    position: relative;
+
+    width: 75%;
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    background: #02111d;
+
+    box-shadow:
+        inset 0 0 25px #000;
+
+}
+
+
+#pltgImage {
+
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    transition:
+        filter .5s,
+        transform .2s;
+
+}
+
+
+
+/* Mesin beroperasi */
+
+.pltg-scene.running{
+
+    box-shadow:
+    0 0 25px #00ffff;
+
+}
+
+
+#pltgImage.running{
+
+    animation:
+    vibration 0.08s infinite;
+
+}
+
+
+@keyframes machineVibration {
+
+    0% {
+
+        transform:
+            translateX(-1px);
+
+        filter:
+            blur(0.3px);
+
+    }
+
+    100% {
+
+        transform:
+            translateX(1px);
+
+        filter:
+            blur(0px);
+
+    }
+
+}
+
+
+
+/* =====================================
+        GAS MASUK
+===================================== */
+
+
+#gasFlow{
+
+position:absolute;
+
+left:3%;
+
+bottom:20%;
+
+width:22%;
+
+height:15%;
+
+opacity:0;
+
+z-index:10;
+
+}
+
+
+#gasFlow.active{
+
+opacity:1;
+
+}
+
+
+#gasFlow span{
+
+position:absolute;
+
+width:12px;
+height:12px;
+
+background:#00ffff;
+
+border-radius:50%;
+
+box-shadow:
+0 0 10px #00ffff,
+0 0 25px #00ffff;
+
+animation:
+gasMove 1s linear infinite;
+
+}
+
+
+#gasFlow span:nth-child(1){
+animation-delay:0s;
+}
+
+#gasFlow span:nth-child(2){
+animation-delay:.2s;
+}
+
+#gasFlow span:nth-child(3){
+animation-delay:.4s;
+}
+
+#gasFlow span:nth-child(4){
+animation-delay:.6s;
+}
+
+#gasFlow span:nth-child(5){
+animation-delay:.8s;
+}
+
+
+@keyframes gasMove{
+
+0%{
+
+left:0;
+opacity:0;
+
+}
+
+
+30%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+left:90%;
+opacity:0;
+
+}
+
+}
+
+
+
+/* =====================================
+        UDARA KOMPRESOR
+===================================== */
+
+
+#airFlow{
+
+position:absolute;
+
+left:23%;
+
+top:58%;
+
+width:22%;
+
+height:10%;
+
+opacity:0;
+
+z-index:10;
+
+}
+
+
+#airFlow.active{
+
+opacity:1;
+
+}
+
+
+#airFlow span{
+
+position:absolute;
+
+width:10px;
+height:10px;
+
+background:#0099ff;
+
+border-radius:50%;
+
+box-shadow:
+0 0 15px #00ffff;
+
+animation:
+airMove .8s linear infinite;
+
+}
+
+
+#airFlow span:nth-child(1){
+animation-delay:0s;
+}
+
+#airFlow span:nth-child(2){
+animation-delay:.25s;
+}
+
+#airFlow span:nth-child(3){
+animation-delay:.5s;
+}
+
+#airFlow span:nth-child(4){
+animation-delay:.75s;
+}
+
+
+@keyframes airMove{
+
+
+0%{
+
+left:0;
+opacity:0;
+
+}
+
+
+30%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+left:90%;
+opacity:0;
+
+}
+
+
+}
+/* ======================================
+        API PEMBAKARAN
+====================================== */
+
+#fireGlow {
+
+    position: absolute;
+
+    left: 45%;
+    top: 40%;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+
+    background:
+    radial-gradient(
+        rgba(255,140,0,.9),
+        rgba(255,0,0,.3),
+        transparent 70%
+    );
+
+    filter: blur(12px);
+
+    opacity: 0;
+
+    z-index: 15;
+
+}
+
+
+#fireGlow.active {
+
+    animation:
+    fireAnimation 1s infinite;
+
+}
+
+
+@keyframes fireAnimation {
+
+    0% {
+
+        transform: scale(.8);
+        opacity: .4;
+
+    }
+
+
+    50% {
+
+        transform: scale(1.3);
+        opacity: 1;
+
+    }
+
+
+    100% {
+
+        transform: scale(.8);
+        opacity: .4;
+
+    }
+
+}
+
+
+/* ======================================
+        ASAP PEMBAKARAN
+====================================== */
+
+
+#smokeEffect {
+
+    position: absolute;
+
+    left: 48%;
+    top: 18%;
+
+    width: 80px;
+    height: 90px;
+
+    opacity: 0;
+
+    z-index: 10;
+
+}
+
+
+#smokeEffect.active {
+
+    opacity: 1;
+
+}
+
+
+#smokeEffect span {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 35px;
+    height: 35px;
+
+    background:
+    rgba(220,220,220,.45);
+
+    border-radius: 50%;
+
+    filter: blur(12px);
+
+    animation:
+    smokeMove 2.5s infinite;
+
+}
+
+
+#smokeEffect span:nth-child(1){
+
+    left: 0;
+
+}
+
+
+#smokeEffect span:nth-child(2){
+
+    left: 25px;
+
+    animation-delay: .7s;
+
+}
+
+
+#smokeEffect span:nth-child(3){
+
+    left: 50px;
+
+    animation-delay: 1.4s;
+
+}
+
+
+@keyframes smokeMove {
+
+
+    0% {
+
+        transform:
+        translateY(0) scale(.5);
+
+        opacity: .8;
+
+    }
+
+
+    100% {
+
+        transform:
+        translateY(-70px) scale(1.7);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ======================================
+        PANAS TURBIN
+====================================== */
+
+
+#heatWave {
+
+    position: absolute;
+
+    left: 60%;
+    top: 35%;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background:
+    radial-gradient(
+        rgba(255,90,0,.8),
+        transparent 70%
+    );
+
+    filter: blur(25px);
+
+    opacity: 0;
+
+    z-index: 8;
+
+}
+
+
+#heatWave.active {
+
+    animation:
+    heatAnimation 1.5s infinite;
+
+}
+
+
+@keyframes heatAnimation {
+
+
+    0% {
+
+        transform: scale(.8);
+
+        opacity: .3;
+
+    }
+
+
+    50% {
+
+        transform: scale(1.2);
+
+        opacity: .9;
+
+    }
+
+
+    100% {
+
+        transform: scale(.8);
+
+        opacity: .3;
+
+    }
+
+}
+
+
+/* ======================================
+    LISTRIK TRAFO → MENARA
+====================================== */
+
+
+#towerFlow {
+
+    position: absolute;
+
+    right: 5%;
+    top: 8%;
+
+    width: 20%;
+    height: 50%;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+}
+
+
+#towerFlow.active {
+
+    opacity: 1;
+
+}
+
+
+#towerFlow span {
+
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    background: #ffff00;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 12px yellow,
+        0 0 25px orange,
+        0 0 40px white;
+
+    animation:
+        towerMove 1s linear infinite;
+
+}
+
+
+#towerFlow span:nth-child(1){
+    animation-delay: 0s;
+}
+
+
+#towerFlow span:nth-child(2){
+    animation-delay: .2s;
+}
+
+
+#towerFlow span:nth-child(3){
+    animation-delay: .4s;
+}
+
+
+#towerFlow span:nth-child(4){
+    animation-delay: .6s;
+}
+
+
+#towerFlow span:nth-child(5){
+    animation-delay: .8s;
+}
+
+
+/* Gerakan mengikuti kabel menara */
+
+@keyframes towerMove {
+
+
+    0% {
+
+        right: 85%;
+        top: 80%;
+
+        opacity: 0;
+
+        transform: scale(.5);
+
+    }
+
+
+    30% {
+
+        opacity: 1;
+
+    }
+
+
+    60% {
+
+        right: 45%;
+        top: 45%;
+
+    }
+
+
+    100% {
+
+        right: 5%;
+        top: 5%;
+
+        opacity: 0;
+
+        transform: scale(1.2);
+
+    }
+
+}
+
+
+/* ======================================
+    JALUR LISTRIK KE OUTPUT
+====================================== */
+
+.output-side{
+
+    width:300px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-shrink:0;
+
+}
+.electric-output{
+
+    
+    display:flex;
+
+    align-items:center;
+
+}
+
+
+#electricLine {
+
+    width: 80px;
+
+    height: 8px;
+
+    background:
+    rgba(255,255,0,.15);
+
+    border-radius: 10px;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+#electricLine span {
+
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    background: yellow;
+
+    border-radius: 50%;
+
+    box-shadow:
+    0 0 10px yellow,
+    0 0 20px orange;
+
+    left: -15px;
+
+    opacity: 0;
+
+}
+
+
+#electricLine.active span {
+
+    animation:
+    electricityMove 1s linear infinite;
+
+}
+
+
+#electricLine span:nth-child(1){
+    animation-delay: 0s;
+}
+
+
+#electricLine span:nth-child(2){
+    animation-delay: .2s;
+}
+
+
+#electricLine span:nth-child(3){
+    animation-delay: .4s;
+}
+
+
+#electricLine span:nth-child(4){
+    animation-delay: .6s;
+}
+
+
+#electricLine span:nth-child(5){
+    animation-delay: .8s;
+}
+
+
+@keyframes electricityMove {
+
+
+    0% {
+
+        left: -10px;
+        opacity: 0;
+
+    }
+
+
+    30% {
+
+        opacity: 1;
+
+    }
+
+
+    100% {
+
+        left: 90px;
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ========================================
+            OUTPUT LISTRIK
+======================================== */
+
+
+.output-panel {
+
+    text-align: center;
+
+    background:
+        #031321;
+
+    border-radius: 15px;
+
+    padding: 15px;
+    width: 220px;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid #00ffff;
+
+    box-shadow:
+        0 0 15px rgba(0,255,255,.3);
+box-sizing: border-box;
+}
+
+
+/* Judul */
+
+.output-panel h3 {
+
+    color: #00ffff;
+
+    margin-bottom: 15px;
+
+    font-size: 16px;
+
+}
+
+
+/* Konsumen */
+
+.consumer {
+
+    margin-bottom: 15px;
+
+    transition: .4s;
+
+}
+
+
+/* Gambar */
+
+.consumer img {
+
+    width: 80px;
+
+    height: auto;
+
+    transition: .4s;
+
+}
+
+
+/* Nama */
+
+.consumer p {
+
+    color: white;
+
+    font-size: 14px;
+
+    margin-top: 5px;
+
+}
+
+
+/* Efek menyala */
+
+.consumer.active img {
+
+    transform: scale(1.1);
+
+    filter:
+        drop-shadow(0 0 15px #00ff88);
+
+}
+/* ======================================
+        STATUS PROSES PLTG
+====================================== */
+
+.process-status{
+
+    width:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #031524,
+        #08304a
+    );
+
+    border-left:
+    5px solid #00ffff;
+
+    border-radius:
+    15px;
+
+    padding:
+    15px 25px;
+
+    margin:
+    15px 0;
+
+    box-shadow:
+    0 0 15px rgba(0,255,255,.4);
+
+}
+
+
+.process-status h3{
+
+    color:#00ffff;
+
+    font-size:18px;
+
+    margin-bottom:8px;
+
+}
+
+
+#processText{
+
+    color:white;
+
+    font-size:15px;
+
+    line-height:1.5;
+
+}
+
+
+
+/* ======================================
+        PANEL BAWAH
+====================================== */
+
+
+.bottom-panel{
+
+    display:grid;
+
+    grid-template-columns:
+    340px 260px 1fr;
+
+    gap:18px;
+
+    margin-top:15px;
+
+    align-items:start;
+
+}
+
+
+
+/* ======================================
+        KONTROL, STATUS, TREND
+====================================== */
+
+
+.control-panel,
+.status-panel,
+.trend-panel{
+
+    background:
+    linear-gradient(
+        180deg,
+        #041726,
+        #08263d
+    );
+
+    border:
+    1px solid #00ffff;
+
+    border-radius:
+    18px;
+
+    padding:
+    18px;
+
+    box-shadow:
+    0 0 15px rgba(0,255,255,.25);
+
+}
+
+
+
+/* Judul panel */
+
+
+.control-panel h3,
+.status-panel h3,
+.trend-panel h3{
+
+    color:#00ffff;
+
+    text-align:center;
+
+    margin-bottom:18px;
+
+    font-size:16px;
+
+}
+
+
+
+/* ======================================
+        INPUT OPERATOR
+====================================== */
+
+
+.input-group{
+
+    margin-bottom:12px;
+
+}
+
+
+.input-group label{
+
+    display:block;
+
+    font-size:13px;
+
+    color:#d5ecff;
+
+    margin-bottom:5px;
+
+}
+
+
+.input-group input{
+
+    width:100%;
+
+    height:38px;
+
+    background:#00131d;
+
+    border:
+    1px solid #00bfff;
+
+    border-radius:8px;
+
+    color:#00ff88;
+
+    font-size:16px;
+
+    text-align:center;
+
+}
+
+
+
+/* ======================================
+        TOMBOL
+====================================== */
+
+
+.button-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+
+.button-group button{
+
+    height:42px;
+
+    border:none;
+
+    border-radius:10px;
+
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.start-btn{
+
+    background:#008a3c;
+
+}
+
+
+.stop-btn{
+
+    background:#c20000;
+
+}
+
+
+.reset-btn{
+
+    background:#0066cc;
+
+}
+
+
+
+.button-group button:hover{
+
+    transform:scale(1.03);
+
+    box-shadow:
+    0 0 15px white;
+
+}
+
+
+
+/* ======================================
+        STATUS SISTEM
+====================================== */
+
+
+.status-lamp{
+
+    text-align:center;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    margin-bottom:18px;
+
+    background:#700000;
+
+}
+
+
+.status-item{
+
+    display:flex;
+
+    justify-content:
+    space-between;
+
+    margin-bottom:14px;
+
+    font-size:14px;
+
+}
+
+
+.system-info{
+
+    margin-top:15px;
+
+    padding-top:12px;
+
+    border-top:
+    1px solid rgba(255,255,255,.2);
+
+}
+
+
+.system-info p{
+
+    margin-bottom:10px;
+
+    font-size:13px;
+
+}
+
+
+
+/* ======================================
+        GRAFIK
+====================================== */
+
+
+.chart-wrapper{
+
+    height:320px;
+
+}
+
+
+.chart-wrapper canvas{
+
+    width:100% !important;
+
+    height:100% !important;
+
+}
+
+
+
+/* ======================================
+        PANEL ALARM
+====================================== */
+
+
+.alarm-panel{
+
+    margin-top:18px;
+
+    background:
+    linear-gradient(
+        180deg,
+        #2a0808,
+        #451010
+    );
+
+    border:
+    1px solid #ff4444;
+
+    border-radius:
+    18px;
+
+    padding:18px;
+
+    box-shadow:
+    0 0 18px rgba(255,0,0,.3);
+
+}
+
+
+.alarm-panel h3{
+
+    color:#ff7070;
+
+    margin-bottom:15px;
+
+}
+
+
+
+/* TABEL ALARM */
+
+
+.alarm-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    font-size:13px;
+
+}
+
+
+.alarm-table th{
+
+    background:
+    rgba(255,0,0,.3);
+
+    padding:10px;
+
+}
+
+
+.alarm-table td{
+
+    padding:10px;
+
+    text-align:center;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.15);
+
+}
+
+
+
+/* ======================================
+        RESPONSIVE
+====================================== */
+
+
+/* Tablet */
+
+@media(max-width:1100px){
+
+.bottom-panel{
+
+    grid-template-columns:
+    1fr;
+
+}
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:650px){
+
+
+.container{
+
+    padding:10px;
+
+}
+
+
+.visual-panel{
+
+    grid-template-columns:
+minmax(0,1fr) 80px 200px;
+
+}
+
+
+.electric-output{
+
+    justify-content:center;
+
+}
+
+
+.output-panel{
+
+    width:100%;
+
+    max-width:250px;
+
+}
+
+
+.chart-wrapper{
+
+    height:250px;
+
+}
+
+
+}
+
+
+/* HP kecil */
+
+@media(max-width:450px){
+
+.process-status h3{
+
+    font-size:16px;
+
+}
+
+
+#processText{
+
+    font-size:13px;
+
+}
+
+}
+
+/* ======================================
+        GETARAN GENERATOR
+====================================== */
+
+#generatorVibration {
+
+    position: absolute;
+
+    /* Sesuaikan posisi generator hijau */
+    left: 63%;
+    top: 48%;
+
+    width: 18%;
+    height: 25%;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+}
+
+
+/* Saat generator hidup */
+#generatorVibration.active {
+
+    opacity: 1;
+
+    animation:
+        generatorShake 0.08s infinite alternate;
+
+}
+
+
+/* Efek getaran blur */
+@keyframes generatorShake {
+
+    0% {
+
+        transform:
+            translateX(-2px);
+
+        filter:
+            blur(2px);
+
+    }
+
+
+    100% {
+
+        transform:
+            translateX(2px);
+
+        filter:
+            blur(0px);
+
+    }
+
+}

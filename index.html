@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+
+<title>
+SIMULASI PLTG
+</title>
+
+
+<!-- CSS -->
+<link rel="stylesheet"
+href="style.css">
+
+
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js">
+</script>
+
+
+</head>
+
+
+<body>
+
+
+<!-- ===================================
+                HEADER
+=================================== -->
+
+
+<header class="header">
+
+
+<div class="logo">
+
+<h1>
+SIMULASI PLTG
+</h1>
+
+<p>
+Pembangkit Listrik Tenaga Gas
+</p>
+
+
+</div>
+
+
+
+<div class="header-right">
+
+
+<div id="clock">
+00:00:00
+</div>
+
+
+</div>
+
+
+</header>
+
+
+
+<!-- ===================================
+                CONTAINER
+=================================== -->
+
+
+<div class="container">
+
+
+
+<!-- ===================================
+            SENSOR MONITOR
+=================================== -->
+
+
+<section class="sensor-panel">
+
+
+<div class="sensor-card">
+
+<h4>
+TEKANAN GAS
+</h4>
+
+<h2 id="gasValue">
+0 bar
+</h2>
+
+
+</div>
+
+
+
+
+<div class="sensor-card">
+
+<h4>
+SUHU TURBIN
+</h4>
+
+
+<h2 id="tempValue">
+0 °C
+</h2>
+
+
+</div>
+
+
+
+
+
+<div class="sensor-card">
+
+<h4>
+RPM TURBIN
+</h4>
+
+
+<h2 id="rpmValue">
+0 RPM
+</h2>
+
+
+</div>
+
+
+
+
+
+<div class="sensor-card">
+
+<h4>
+DAYA GENERATOR
+</h4>
+
+
+<h2 id="mwValue">
+0 MW
+</h2>
+
+
+</div>
+
+
+
+
+<div class="sensor-card">
+
+<h4>
+TEGANGAN KELUAR
+</h4>
+
+
+<h2 id="kvValue">
+0 kV
+</h2>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- ===================================
+          VISUAL PLTG + OUTPUT
+=================================== -->
+
+
+<section class="visual-panel">
+
+
+<div class="pltg-scene">
+
+
+<img
+id="pltgImage"
+
+src="img/visual_pltg.png"
+
+alt="Visual PLTG">
+
+
+
+<!-- ===============================
+          ALIRAN GAS
+================================ -->
+
+<div id="gasFlow">
+
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+
+<!-- ===============================
+          ALIRAN UDARA
+================================ -->
+
+
+<div id="airFlow">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+
+</div>
+
+
+
+
+<!-- ===============================
+            API
+================================ -->
+
+
+<div id="fireGlow">
+</div>
+
+
+
+
+<!-- ===============================
+            ASAP
+================================ -->
+
+
+<div id="smokeEffect">
+
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+<!-- ===============================
+          PANAS TURBIN
+================================ -->
+
+<div id="heatWave">
+</div>
+
+<!-- ===============================
+        GETARAN GENERATOR
+================================ -->
+
+<div id="generatorVibration"></div>
+
+<!-- ===============================
+    LISTRIK TRAFO → MENARA
+================================ -->
+
+
+<div id="towerFlow">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+</div>
+
+<!-- akhir pltg scene -->
+<!-- ===============================
+     JALUR LISTRIK KE OUTPUT
+================================ -->
+<div class="electric-area">
+    <div id="electricLine">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+</div>
+
+ <!-- ======================
+              OUTPUT LISTRIK
+        ======================= -->
+        <div class="output-panel">
+
+            <h3>
+                ⚡ OUTPUT LISTRIK
+            </h3>
+
+            <!-- RUMAH -->
+            <div id="rumah"
+                 class="consumer">
+                <img 
+                id="rumahImg"
+                src="img/rumah_mati.png"
+                alt="Rumah">
+                <p>
+                    Rumah
+                </p>
+
+            </div>
+
+            <!-- SEKOLAH -->
+            <div id="sekolah"
+                 class="consumer">
+                <img 
+                id="sekolahImg"
+                src="img/sekolah_mati.png"
+                alt="Sekolah">
+
+                <p>
+                    Sekolah
+                </p>
+
+            </div>
+
+            <!-- INDUSTRI -->
+            <div id="industri"
+                 class="consumer">
+                <img 
+                id="industriImg"
+                src="img/industri_mati.png"
+                alt="Industri">
+                <p>
+                    Industri
+                </p>
+            </div>
+        </div>
+</section>
+
+
+</section>
+
+
+<!-- ===================================
+        STATUS PROSES PLTG
+=================================== -->
+
+
+<section class="process-status">
+
+
+<h3>
+📋 STATUS PROSES PLTG
+</h3>
+
+
+<p id="processText">
+
+Sistem PLTG OFFLINE.
+Masukkan parameter lalu tekan
+JALANKAN PLTG.
+
+</p>
+
+
+</section>
+<!-- ===================================
+        PANEL BAWAH
+=================================== -->
+
+<section class="bottom-panel">
+
+
+<!-- ===================================
+        KONTROL OPERATOR
+=================================== -->
+
+<div class="control-panel">
+
+<h3>
+🎛️ KONTROL OPERATOR
+</h3>
+
+
+<div class="input-group">
+
+<label>
+Tekanan Gas Alam (bar)
+</label>
+
+<input 
+type="number"
+id="inputGas"
+value="30">
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>
+Debit Aliran Gas (%)
+</label>
+
+<input 
+type="number"
+id="inputFlow"
+value="80">
+
+</div>
+
+
+
+
+<div class="input-group">
+
+<label>
+Tekanan Udara Kompresor (bar)
+</label>
+
+<input 
+type="number"
+id="inputAir"
+value="12">
+
+</div>
+
+
+
+
+<div class="input-group">
+
+<label>
+Temperatur Ruang Bakar (°C)
+</label>
+
+<input 
+type="number"
+id="inputTemp"
+value="1100">
+
+</div>
+
+
+
+
+<div class="input-group">
+
+<label>
+Kecepatan Turbin (RPM)
+</label>
+
+<input 
+type="number"
+id="inputRPM"
+value="3600">
+
+</div>
+
+
+
+
+<div class="input-group">
+
+<label>
+Beban Generator (MW)
+</label>
+
+<input 
+type="number"
+id="inputLoad"
+value="65">
+
+</div>
+
+
+
+
+<!-- Tombol Operator -->
+
+<div class="button-group">
+
+
+<button 
+id="runBtn"
+class="start-btn">
+
+▶ JALANKAN PLTG
+
+</button>
+
+
+
+<button 
+id="stopBtn"
+class="stop-btn">
+
+⛔ SHUTDOWN
+
+</button>
+
+
+
+<button 
+id="resetBtn"
+class="reset-btn">
+
+🔄 RESET SISTEM
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- ===================================
+        STATUS SISTEM
+=================================== -->
+
+
+<div class="status-panel">
+
+
+<h3>
+📟 STATUS SISTEM PLTG
+</h3>
+
+
+
+<div 
+id="statusLamp"
+class="status-lamp">
+
+🔴 OFFLINE
+
+</div>
+
+
+
+<div class="status-item">
+
+<span>
+⏱ Waktu Operasi
+</span>
+
+
+<b id="operasi">
+
+00:00:00
+
+</b>
+
+
+</div>
+
+
+
+
+
+<div class="status-item">
+
+
+<span>
+⚡ Daya Aktif
+</span>
+
+
+<b id="dayaAktif">
+
+0 MW
+
+</b>
+
+
+</div>
+
+
+
+
+
+<div class="status-item">
+
+
+<span>
+🟢 Kondisi
+</span>
+
+
+<b id="kondisi">
+
+Standby
+
+</b>
+
+
+</div>
+
+
+
+
+
+<div class="system-info">
+
+
+<p>
+
+Mode:
+<b>
+
+Manual Operator
+
+</b>
+
+
+</p>
+
+
+<p>
+
+Proteksi:
+<b>
+
+Normal
+
+</b>
+
+
+</p>
+
+
+
+<p>
+
+Frekuensi:
+<b>
+
+50 Hz
+
+</b>
+
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- ===================================
+        TREND DAYA GENERATOR
+=================================== -->
+
+
+<div class="trend-panel">
+
+
+<h3>
+
+📈 TREND DAYA GENERATOR
+
+</h3>
+
+
+<div class="chart-wrapper">
+
+
+<canvas id="trendChart">
+
+</canvas>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- ===================================
+        HISTORI ALARM
+=================================== -->
+
+
+<section class="alarm-panel">
+
+
+<h3>
+
+🚨 HISTORI ALARM SISTEM
+
+</h3>
+
+
+<table class="alarm-table">
+
+
+<thead>
+
+
+<tr>
+
+<th>
+WAKTU
+</th>
+
+
+<th>
+LEVEL
+</th>
+
+
+<th>
+PESAN
+</th>
+
+
+<th>
+STATUS
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="alarmTable">
+
+
+
+</tbody>
+
+
+</table>
+
+
+</section>
+
+
+
+
+
+</div>
+
+
+<!-- Akhir Container -->
+
+
+
+
+<!-- ===================================
+        JAVASCRIPT
+=================================== -->
+
+
+<script src="script.js">
+
+</script>
+
+
+</body>
+
+
+</html>
